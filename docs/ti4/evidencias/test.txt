@@ -1,0 +1,74 @@
+00:00 +0: loading /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/core/network/api_client_test.dart
+00:00 +0: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/core/network/api_client_test.dart: decodes UTF-8 JSON and sends the token
+00:00 +1: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/core/network/api_client_test.dart: turns HTTP errors into typed exceptions
+00:00 +2: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/core/network/api_client_test.dart: reports an unreachable server as a network error
+00:00 +3: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/core/network/api_client_test.dart: gives up when the server takes too long
+00:01 +4: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/core/theme/dark_theme_test.dart: saved dark mode restores in a new provider
+00:01 +5: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/core/theme/dark_theme_test.dart: failed write keeps current mode
+00:01 +6: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/core/theme/dark_theme_test.dart: profile switch changes app theme
+00:01 +7: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/core/theme/dark_theme_test.dart: profile switch changes app theme
+00:01 +8: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/core/theme/dark_theme_test.dart: profile switch changes app theme
+00:01 +9: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/core/theme/dark_theme_test.dart: profile switch changes app theme
+00:01 +10: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/core/theme/dark_theme_test.dart: profile switch changes app theme
+00:01 +11: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/core/theme/dark_theme_test.dart: profile switch changes app theme
+00:03 +12: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/home/featured_products_test.dart: products API reads prices and the cheapest market
+00:03 +13: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/home/featured_products_test.dart: featured products are the ones where comparing saves the most
+00:04 +14: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/core/widgets/app_notification_test.dart: notification overlays content without shifting it
+00:05 +15: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/core/widgets/app_notification_test.dart: notification disappears after three seconds
+00:08 +16: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/prices/submit_price_page_test.dart: publishes the price for the chosen branch and returns
+00:09 +17: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/prices/submit_price_page_test.dart: rejects an invalid price without sending
+00:09 +18: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/prices/submit_price_page_test.dart: an expired session signs the user out and stays on the form
+00:09 +19: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/prices/submit_price_page_test.dart: the offline demo explains that publishing needs the server
+00:10 +20: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/prices/prices_repository_test.dart: sends the price with the token and never a user id
+00:10 +21: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/prices/prices_repository_test.dart: refuses to fake a submission in the offline demo
+00:10 +22: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/prices/prices_repository_test.dart: surfaces an expired session
+00:11 +23: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/products/products_repository_test.dart: search ignores accents and case and matches categories
+00:11 +24: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/products/products_repository_test.dart: finds a product by barcode
+00:11 +25: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/products/products_repository_test.dart: deals come sorted from the cheapest market
+00:11 +26: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/products/products_repository_test.dart: recent products survive a restart and a corrupted value is ignored
+00:13 +27: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/auth/auth_session_persistence_test.dart: login survives a new provider and logout clears the saved session
+00:14 +28: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/auth/mock_login_test.dart: demo login accepts the demo accounts, ignoring case
+00:14 +29: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/auth/mock_login_test.dart: demo login rejects wrong username or password
+00:14 +30: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/auth/mock_login_test.dart: API login maps 401 to invalid credentials
+00:14 +31: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/auth/mock_login_test.dart: API login returns the token and the stored username
+00:15 +32: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/profile/about_sheet_test.dart: about sheet fits a small screen without overflowing
+00:16 +33: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/profile/about_sheet_test.dart: about sheet fits a small screen without overflowing
+00:16 +34: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/profile/about_sheet_test.dart: about sheet fits a small screen without overflowing
+00:16 +35: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/profile/about_sheet_test.dart: about sheet fits a small screen without overflowing
+00:16 +36: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/profile/about_sheet_test.dart: about sheet fits a small screen without overflowing
+00:19 +37: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/markets/comparison_page_test.dart: shows the cheapest complete basket, its savings and items
+00:19 +38: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/markets/comparison_page_test.dart: lists markets left out for missing products
+00:19 +39: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/markets/comparison_page_test.dart: an empty list explains how to start
+00:20 +40: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/markets/market_comparison_test.dart: an empty list has nothing to compare
+00:21 +41: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/markets/market_comparison_test.dart: ranks complete baskets by total using the quantities
+00:21 +42: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/markets/market_comparison_test.dart: a market without every product is never ranked
+00:21 +43: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/markets/market_comparison_test.dart: subtotals add up to the total
+00:21 +44: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/markets/market_comparison_test.dart: removing the missing product brings the market back
+00:21 +45: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/markets/market_comparison_test.dart: a market with none of the products is listed as missing them
+00:26 +46: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/markets/market_logo_test.dart: Carrefour uses its bundled logo
+00:28 +47: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/markets/market_logo_test.dart: Pão de Açúcar uses its bundled logo
+00:30 +48: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/markets/market_logo_test.dart: Assaí Atacadista uses its bundled logo
+00:30 +49: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/markets/market_logo_test.dart: Atacadão uses its bundled logo
+00:30 +50: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/markets/market_logo_test.dart: unknown market displays fallback icon
+00:34 +51: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/scanner/scanner_page_test.dart: a known barcode opens its product
+00:35 +52: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/scanner/scanner_page_test.dart: an unknown barcode offers a search by name
+00:42 +53: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/shopping_list/shopping_list_sort_order_test.dart: SharedPreferences sort order uses created_at when nothing is stored
+00:42 +54: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/shopping_list/shopping_list_sort_order_test.dart: SharedPreferences sort order writes and reads name_asc
+00:42 +55: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/shopping_list/shopping_list_sort_order_test.dart: SharedPreferences sort order treats an unknown stored value as created_at
+00:42 +56: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/shopping_list/shopping_list_sort_order_test.dart: SharedPreferences sort order restores the saved order in a new provider
+00:42 +57: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/shopping_list/shopping_list_sort_order_test.dart: SharedPreferences sort order switches between the two orders
+00:42 +58: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/shopping_list/shopping_list_sort_order_test.dart: SharedPreferences sort order reports read and write failures without dropping a saved order
+00:42 +59: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/shopping_list/shopping_list_sort_order_test.dart: shows both sort options on the shopping list
+00:42 +60: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/shopping_list/shopping_list_sort_order_test.dart: sorting changes only the presented order
+00:52 +61: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/shopping_list/shopping_list_persistence_test.dart: (setUpAll)
+00:52 +61: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/shopping_list/shopping_list_persistence_test.dart: SQLite shopping list creates, reads, updates and deletes a product
+00:53 +62: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/shopping_list/shopping_list_persistence_test.dart: SQLite shopping list adding the same product twice does not duplicate the row
+00:53 +63: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/shopping_list/shopping_list_persistence_test.dart: SQLite shopping list decrementing quantity 1 deletes the item
+00:53 +64: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/shopping_list/shopping_list_persistence_test.dart: SQLite shopping list data survives a new database and repository
+00:53 +65: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/shopping_list/shopping_list_persistence_test.dart: SQLite shopping list a recreated provider reads the persisted list
+00:53 +66: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/shopping_list/shopping_list_persistence_test.dart: SQLite shopping list keeps a stable order by creation time
+00:53 +67: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/shopping_list/shopping_list_persistence_test.dart: Shopping list provider stays loading until the first read finishes
+00:53 +68: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/shopping_list/shopping_list_persistence_test.dart: Shopping list provider a failed write keeps the previous list and reports the error
+00:53 +69: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/shopping_list/shopping_list_persistence_test.dart: Shopping list provider comparison follows persisted quantity changes and removal
+00:53 +70: /Users/jorge/Desktop/JORGE/PUC/mercadex-lddm/mobile/test/features/shopping_list/shopping_list_persistence_test.dart: (tearDownAll)
+00:53 +70: All tests passed!

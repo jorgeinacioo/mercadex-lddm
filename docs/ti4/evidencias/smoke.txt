@@ -1,0 +1,19 @@
+Mercadex API: https://189-24-6-109.sslip.io
+  ok    GET /health                                   200
+  ok    GET /products                                 200
+  ok    GET /search?query=cafe (sem acento)           200
+  ok    GET /search sem termo                         400
+  ok    GET /products/cafe-500g/deals                 200
+  ok    GET /products/barcode/2000000000060           200
+  ok    GET /products/barcode/desconhecido            404
+  ok    GET /markets                                  200
+  ok    GET /markets/assai                            200
+  ok    POST /auth/login senha errada                 401
+  ok    POST /auth/login sem campos                   400
+  ok    POST /auth/login jorge                        token
+  ok    POST /prices sem token                        401
+  ok    POST /prices preço inválido                 400
+  ok    POST /prices com userId do cliente            400
+  ok    POST /prices                                  201
+  ok    Preço publicado aparece nas ofertas          15.49 jorge
+Todas as verificações passaram.

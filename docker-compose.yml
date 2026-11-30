@@ -29,6 +29,9 @@ services:
     command: npx prisma db seed
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
+      # Local defaults; deploy/docker-compose.prod.yml requires real values.
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-mercadex}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
     depends_on:
       migrate:
         condition: service_completed_successfully
