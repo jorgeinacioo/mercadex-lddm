@@ -53,7 +53,7 @@ Para recomeçar com o banco limpo (por exemplo, antes de uma apresentação):
 docker compose down -v && docker compose up --build
 ```
 
-Contas criadas pelo seed (somente desenvolvimento):
+Contas criadas pelo seed no ambiente local (as senhas podem ser trocadas com `DEMO_PASSWORD` e `ADMIN_PASSWORD` no `.env`):
 
 | Usuário | Senha |
 | --- | --- |
@@ -66,6 +66,21 @@ Verificação rápida de todos os endpoints usados pelo app (publica um preço d
 ```bash
 cd backend && ./scripts/smoke-test.sh
 ```
+
+### Publicando numa VPS
+
+Em um servidor Linux com Docker (Compose 2.24 ou mais novo) e as portas 80 e 443 liberadas:
+
+```bash
+git clone <repositório> mercadex && cd mercadex
+cp .env.example .env
+# no .env: POSTGRES_PASSWORD e JWT_SECRET fortes (openssl rand -hex 32),
+# DEMO_PASSWORD com a senha das contas jorge e fernando (sem ADMIN_PASSWORD, não há admin)
+# e DOMAIN com o domínio da API ou, sem domínio, <ip-com-hífens>.sslip.io
+docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d --build
+```
+
+O `deploy/docker-compose.prod.yml` fecha as portas do PostgreSQL e da API para a internet e coloca o [Caddy](https://caddyserver.com) na frente, com certificado HTTPS automático. A API fica em `https://<DOMAIN>`; confira com `API_URL=https://<DOMAIN> ./backend/scripts/smoke-test.sh`. Para atualizar, rode `git pull` e repita o comando `up`.
 
 ### 2. App conectado à API
 

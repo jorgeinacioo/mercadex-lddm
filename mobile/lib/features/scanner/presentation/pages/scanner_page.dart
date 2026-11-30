@@ -50,6 +50,20 @@ class _ScannerPageState extends ConsumerState<ScannerPage> {
     super.dispose();
   }
 
+  // Without a camera (simulator, permission denied) the controller never
+  // finishes starting, and pause/start throw. Typing the code still works.
+  Future<void> _pauseCamera() async {
+    try {
+      await _controller?.pause();
+    } on MobileScannerException catch (_) {}
+  }
+
+  Future<void> _resumeCamera() async {
+    try {
+      await _controller?.start();
+    } on MobileScannerException catch (_) {}
+  }
+
   void _onDetect(BarcodeCapture capture) {
     final code = capture.barcodes
         .map((barcode) => barcode.rawValue?.trim() ?? '')
@@ -62,7 +76,7 @@ class _ScannerPageState extends ConsumerState<ScannerPage> {
   Future<void> _lookUp(String code) async {
     if (_looking) return;
     setState(() => _looking = true);
-    await _controller?.pause();
+    await _pauseCamera();
 
     ProductSummary? product;
     Object? failure;
@@ -94,7 +108,7 @@ class _ScannerPageState extends ConsumerState<ScannerPage> {
         icon: Icons.cloud_off_outlined,
       );
     }
-    if (mounted && !_leaving) await _controller?.start();
+    if (mounted && !_leaving) await _resumeCamera();
   }
 
   Future<void> _showResult({
@@ -154,7 +168,7 @@ class _ScannerPageState extends ConsumerState<ScannerPage> {
 
   Future<void> _typeCode() async {
     _overlayOpen = true;
-    await _controller?.pause();
+    await _pauseCamera();
     if (!mounted) return;
     final code = await showDialog<String>(
       context: context,
@@ -165,7 +179,7 @@ class _ScannerPageState extends ConsumerState<ScannerPage> {
     if (code != null && code.isNotEmpty) {
       await _lookUp(code);
     } else {
-      await _controller?.start();
+      await _resumeCamera();
     }
   }
 

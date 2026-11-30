@@ -3,8 +3,10 @@
 #
 #   ./scripts/smoke-test.sh                      # http://127.0.0.1:3001
 #   API_URL=http://localhost:3000 ./scripts/smoke-test.sh
+#   API_URL=https://<DOMAIN> DEMO_PASSWORD=<senha> ./scripts/smoke-test.sh
 #
-# It publishes one price as the demo user `jorge`.
+# It publishes one price as the demo user `jorge` (café at Carrefour Centro),
+# so reset the database afterwards if the data will be shown.
 set -u
 API="${API_URL:-http://127.0.0.1:3001}"
 JSON='Content-Type: application/json'
@@ -37,8 +39,8 @@ check 'POST /auth/login senha errada' 401 \
 check 'POST /auth/login sem campos' 400 \
   "$(status -X POST "$API/auth/login" -H "$JSON" -d '{}')"
 
-token=$(curl -s -X POST "$API/auth/login" -H "$JSON" \
-  -d '{"username":"jorge","password":"mercadex"}' |
+login=$(node -e 'console.log(JSON.stringify({username:"jorge",password:process.env.DEMO_PASSWORD||"mercadex"}))')
+token=$(curl -s -X POST "$API/auth/login" -H "$JSON" -d "$login" |
   node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).accessToken??"")}catch{console.log("")}})')
 check 'POST /auth/login jorge' 'token' "$([[ -n "$token" ]] && echo token || echo vazio)"
 

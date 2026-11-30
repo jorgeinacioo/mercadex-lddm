@@ -156,6 +156,10 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => showModalBottomSheet<void>(
                     context: context,
+                    // Above the tab bar, and allowed to grow past 9/16 of
+                    // the screen so the text is not cut off.
+                    useRootNavigator: true,
+                    isScrollControlled: true,
                     showDragHandle: true,
                     builder: (context) => const AboutSheet(),
                   ),
@@ -177,7 +181,8 @@ class AboutSheet extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final muted = text.bodySmall;
     return SafeArea(
-      child: Padding(
+      // Scrolls on small screens or with large accessibility text.
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
         child: Column(
           mainAxisSize: MainAxisSize.min,

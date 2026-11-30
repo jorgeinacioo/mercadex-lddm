@@ -46,12 +46,25 @@ type Catalog = {
   products: CatalogProduct[];
 };
 
-// Development accounts only. Never reuse these credentials outside local demos.
-const demoUsers = [
-  { username: 'admin', password: 'admin', role: UserRole.ADMIN },
-  { username: 'jorge', password: 'mercadex', role: UserRole.USER },
-  { username: 'fernando', password: 'mercadex', role: UserRole.USER },
-];
+// Demo accounts. Passwords come from the environment so a public server never
+// runs with the local defaults. Without ADMIN_PASSWORD there is no admin
+// account (an existing one is deactivated).
+function demoUsers() {
+  const demoPassword = process.env.DEMO_PASSWORD || 'mercadex';
+  const users: { username: string; password: string; role: UserRole }[] = [
+    { username: 'jorge', password: demoPassword, role: UserRole.USER },
+    { username: 'fernando', password: demoPassword, role: UserRole.USER },
+  ];
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (adminPassword) {
+    users.push({
+      username: 'admin',
+      password: adminPassword,
+      role: UserRole.ADMIN,
+    });
+  }
+  return users;
+}
 
 // Markets created by earlier seeds, replaced by the ids in catalog.json.
 const legacyMarketIds = [
@@ -117,7 +130,8 @@ async function main() {
     }
   }
 
-  for (const user of demoUsers) {
+  const users = demoUsers();
+  for (const user of users) {
     const passwordHash = await hash(user.password, 12);
     await prisma.user.upsert({
       where: { username: user.username },
@@ -130,8 +144,15 @@ async function main() {
     });
   }
 
+  if (!users.some((user) => user.username === 'admin')) {
+    await prisma.user.updateMany({
+      where: { username: 'admin' },
+      data: { isActive: false },
+    });
+  }
+
   console.log(
-    `Seed: ${catalog.markets.length} markets, ${catalog.products.length} products, ${demoUsers.length} users.`,
+    `Seed: ${catalog.markets.length} markets, ${catalog.products.length} products, ${users.length} users.`,
   );
 }
 
