@@ -4,7 +4,22 @@
 
 Aplicativo colaborativo de comparação de preços em supermercados. Quem compra pesquisa produtos, vê o preço em cada rede, monta a lista de compras e descobre em qual supermercado a compra inteira sai mais barata. Quem vê um preço diferente na prateleira pode informá-lo, e o valor passa a valer para todos.
 
-Projeto Integrado I — Desenvolvimento Móvel. Equipe: Jorge Inácio e Fernando Vieira.
+Projeto Integrado I — Desenvolvimento Móvel · Engenharia de Computação · PUC Minas
+Professor: Ilo Rivero · Equipe: Jorge Inácio e Fernando Vieira
+
+| Entrega TI4 | |
+| --- | --- |
+| Relatório | [docs/ti4/Mercadex-TI4.pdf](docs/ti4/Mercadex-TI4.pdf) |
+| Apresentação | [docs/ti4/Mercadex-TI4-apresentacao.pdf](docs/ti4/Mercadex-TI4-apresentacao.pdf) |
+| API publicada | [https://189-24-6-109.sslip.io/health](https://189-24-6-109.sslip.io/health) (VPS com Docker Compose e HTTPS) |
+| Etiquetas para o scanner | [docs/demo/etiquetas-codigo-de-barras.html](docs/demo/etiquetas-codigo-de-barras.html) |
+
+<p>
+  <img src="docs/ti4/img/01-inicio.jpg" width="180" alt="Tela inicial">
+  <img src="docs/ti4/img/04-produto-precos.jpg" width="180" alt="Preços do produto">
+  <img src="docs/ti4/img/05-lista.jpg" width="180" alt="Lista de compras">
+  <img src="docs/ti4/img/07-comparacao.jpg" width="180" alt="Comparação de supermercados">
+</p>
 
 ## Funcionalidades
 
@@ -26,12 +41,13 @@ Os preços e endereços do catálogo são **fictícios**, criados para demonstra
 
 - **Mobile:** Flutter, Dart, Riverpod 3, GoRouter, `http`, `sqflite`, `shared_preferences`, `flutter_secure_storage`, `mobile_scanner`
 - **Backend:** NestJS, Prisma 7, PostgreSQL 16, JWT, `class-validator`
-- **Infra:** Docker Compose
+- **Infra:** Docker Compose; em produção, VPS com Caddy (HTTPS automático)
 
 ```text
 backend/     API NestJS e Prisma (schema, migrations e seed)
 mobile/      aplicativo Flutter, organizado por feature em lib/features/
-docs/        arquitetura, sprints e material de demonstração
+deploy/      Compose de produção e Caddyfile (HTTPS)
+docs/        arquitetura, sprints, etiquetas de demonstração e entrega TI4
 ```
 
 O catálogo de demonstração é um único arquivo, `backend/prisma/seed/catalog.json`, usado pelo seed do banco. O app traz uma cópia em `mobile/assets/demo/catalog.json` para o modo offline; um teste garante que as duas cópias são iguais.
@@ -97,6 +113,12 @@ flutter run --dart-define=USE_MOCK_DATA=false --dart-define=API_URL=http://10.0.
 
 Num celular físico, use o IP do computador na rede local (por exemplo `http://192.168.0.10:3001`) e mantenha os dois na mesma rede.
 
+APK de release apontando para a API publicada:
+
+```bash
+flutter build apk --release --dart-define=USE_MOCK_DATA=false --dart-define=API_URL=https://<DOMAIN>
+```
+
 ### 3. App em modo demonstração (sem backend)
 
 ```bash
@@ -133,6 +155,7 @@ O simulador não tem câmera: use "Digitar o código" na tela do scanner. Para l
 
 ## Documentação
 
+- [Relatório TI4](docs/ti4/Mercadex-TI4.pdf) e [apresentação](docs/ti4/Mercadex-TI4-apresentacao.pdf); como regerar os PDFs em [docs/ti4/README.md](docs/ti4/README.md)
 - [Arquitetura atual](docs/architecture/current-architecture.md)
 - [Sprints](docs/sprints/)
 
